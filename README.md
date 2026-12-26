@@ -8,20 +8,25 @@ A forecast is useful only when it can be measured against something simpler. Thi
 
 The trend fits slope and intercept over equally spaced observations and predicts future values. The held-out workflow reports prediction error and a naive baseline. The independent rolling backtest expands the history before predicting each next value without using that next value during the fit.
 
+### Expanding-window backtest
+
+The rolling evaluation predicts each next observation using only its preceding history and compares the result with a last-value baseline.
+
 ```mermaid
 flowchart TD
-    A["Training and holdout counts"]
-    B["Fit trend and compare forecast"]
-    C["Expand historical backtest windows"]
-    D["Forecast error report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Chronological training and holdout counts"] --> B["Start at the third observation"]
+    B --> C{"Another observation available?"}
+    C -->|Yes| D["Select all earlier observations"]
+    D --> E["Fit least-squares slope and intercept"]
+    D --> F["Take final historical value as baseline"]
+    E --> G["Predict next observation"]
+    G --> H["Compare model error with actual value"]
+    F --> I["Compare baseline error with actual value"]
+    H --> J["Save fold and advance observation index"]
+    I --> J
+    J --> C
+    C -->|No| K["Average absolute model and baseline errors"]
 ```
-
-The two branches use the same input. `rolling_backtest.py` contributes its own findings to the report assembled by `forecast_evaluation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
