@@ -1,0 +1,34 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "train": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "holdout": [
+        50,
+        60
+      ],
+      "future_steps": 2
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "train": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "holdout": [
+        50,
+        60
+      ],
+      "future_steps": 2
+    }
+  }
+]
